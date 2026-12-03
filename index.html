@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCTV Agent Box: 3D Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6EDF5;--ink:#0B1626;--mut:#475569;--card:rgba(255,255,255,.8);--line:rgba(11,22,38,.15);--acc:#0A8F7B;--warn:#D9480F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060C17;--ink:#EAF1F8;--mut:#9FB0C5;--card:rgba(10,20,36,.74);--line:rgba(255,255,255,.15);--acc:#2DE2C4;--warn:#FF8A5B}}
+:root[data-theme="dark"]{--bg:#060C17;--ink:#EAF1F8;--mut:#9FB0C5;--card:rgba(10,20,36,.74);--line:rgba(255,255,255,.15);--acc:#2DE2C4;--warn:#FF8A5B}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(120% 90% at 70% 30%,color-mix(in srgb,var(--acc) 14%,var(--bg)),var(--bg) 62%);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.5}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.card{position:fixed;left:4vw;top:50%;transform:translateY(-50%);width:min(580px,92vw);max-height:76%;overflow:auto;padding:26px 28px;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(-46%) rotateY(-8deg)}}
+.k{font:500 12px/1 "Space Grotesk",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+h2{font-size:clamp(24px,3.2vw,36px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.hero h2{font-size:clamp(32px,5vw,56px)}
+p{margin:0 0 12px;color:var(--mut)}.m{font-size:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.it b{font-size:15px}.it span,.tb span{font-size:13px;color:var(--mut)}
+.tb div{display:grid;grid-template-columns:42% 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.tb b{font-size:14px;color:var(--warn)}
+.ok .tb b{color:var(--acc)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ch i{font-style:normal;font-size:13px;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 12px}
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:99px;padding:6px 10px}
+.nav button{font:inherit;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:16px}
+.nav button:hover{border-color:var(--acc);color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ct{font-size:13px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;background:var(--acc);transition:width .5s}
+.brand{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:4vw;font-size:12px;letter-spacing:.2em;color:var(--mut)}
+@media(max-width:800px){.card{left:4vw;right:4vw;width:auto;top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:none;max-height:60%;padding:18px}.g{grid-template-columns:1fr}@keyframes in{from{opacity:0;transform:translateY(16px)}}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="bar"></div><div class="brand">CCTV AGENT BOX</div>
+<main class="card" id="card" aria-live="polite"></main>
+<div class="nav"><button id="pv" aria-label="Previous slide">←</button><span id="ct"></span><button id="nx" aria-label="Next slide">→</button></div>
+<script src="three.min.js"></script>
+<script>
+const S=[
+{k:"CCTV Agent Box · 3D walkthrough",t:"Turn every camera into a 24/7 record keeper",p:"An edge AI box and a software agent that watch your cameras around the clock, count boxes, track workers and give the owner a complete record of any day, from anywhere.",c:["5–7 cameras","1 edge box","Date-wise records","Video proof"],x:"Use the ← → keys, swipe, or the buttons below."},
+{k:"01 · What it is",t:"One idea, two hardware parts",p:"The only hardware is cameras plus one edge box. Everything else is software.",l:[["Cameras (5–7)","Existing IP/CCTV cameras with RTSP: gate, dock, conveyor, godown."],["Edge AI box","A small GPU computer on site that reads every stream and runs the AI locally."],["Cloud + agent","Stores events and clips, writes daily summaries, raises alerts."],["Owner app","Web and mobile. Pick a date and the whole day opens up."]]},
+{k:"02 · What it can do",t:"Capabilities",l:[["Box counting","IN/OUT by virtual line or zone, per camera, per hour."],["Worker attendance","Entry, exit, time on site, zone presence."],["Vehicles & forklifts","Truck arrival/departure, dock time, movement."],["Idle & zone alerts","Long idle time, restricted-area entry."],["After-hours alerts","Movement or stock leaving at night."],["PPE checks","Helmet/vest detection (needs a trained model)."],["Camera health","Offline, blocked, blurred or moved camera."],["Daily summary","Auto-written, with Excel/PDF export and clip proof."]]},
+{k:"03 · Architecture",t:"From camera to owner",p:"Only small events and short clips leave the site, never full video, so bandwidth stays low and it keeps working during an internet outage.",r:[["1 · Capture","Cameras stream video over RTSP."],["2 · Edge AI","Decode, detect, track and count on the edge box."],["3 · Sync","Events plus 10-second clips go to the backend; buffered offline."],["4 · Agent","Builds the day record, summaries and alerts."],["5 · Owner app","Select a date, see the complete day."]],ok:1},
+{k:"04 · AI pipeline",t:"How one box gets counted",p:"Every frame passes through the same chain. The green frames in the scene are the detection boxes.",r:[["Decode","OpenCV / FFmpeg turn video into frames."],["Detect","YOLO finds boxes, workers, forklifts, trucks."],["Track","ByteTrack gives each object an ID, so none is counted twice."],["Count","Crossing the virtual line = IN or OUT."],["Record","Event saved with time, camera, confidence and clip."]],x:"Example: “box #1042 crossed line A, direction IN, confidence 0.94.”",ok:1},
+{k:"05 · Stacked boxes",t:"Boxes on top of each other: how it counts",p:"One camera sees only the front faces of a stack. The system combines several tricks, shown on the pallet in the 3D scene.",r:[["1 · Detect each face","The model finds every visible box separately, so a stack of 3 layers shows 3 frames."],["2 · Count by layer","From an overhead or angled view: boxes per layer × layers (2 × 3 = 6)."],["3 · Count in motion","Boxes are counted as they cross the line or are lifted and placed, before they get buried."],["4 · Second camera","A side camera sees the layers; both counts are cross-checked."],["5 · Flag uncertainty","Partly hidden boxes are marked “uncertain” and saved with a clip for review."]],x:"Limit: a box completely hidden behind others cannot be seen. That is why counting at the moment of movement plus a second camera is recommended.",ok:1},
+{k:"06 · Hardware and stack",t:"What to buy and what to build with",r:[["Cameras","2–4 MP, PoE, fixed angle, IR night vision."],["Edge box","Mini-PC with an NVIDIA GPU, or a Jetson-class device."],["Network","PoE switch; cameras on a separate network."],["Power / storage","UPS; SSD sized for 30–60 days of clips."],["Software","OpenCV, FFmpeg, YOLO11, ByteTrack, FastAPI, PostgreSQL, React, Docker."],["Agent layer","Rules for alerts plus the Claude API for written summaries."]],ok:1},
+{k:"07 · Agent and owner view",t:"No questions to ask: just pick a date",p:"The agent keeps each day’s record updated automatically. The owner chooses a day and sees everything at once.",l:[["Summary","Totals in/out, stock change, workers, alerts."],["Hourly chart","When the activity happened."],["Timeline","Every event with camera and time."],["Clips","Tap an entry to see the 10-second proof."],["Attendance","First in, last out, headcount."],["Reports","One-click Excel or PDF."]]},
+{k:"08 · Roadmap",t:"Build it in phases",r:[["Weeks 1–2","Pilot on ONE camera: one gate, one counting line."],["Weeks 3–4","Fine-tune on your own box photos; compare AI vs manual counts."],["Weeks 5–6","Backend, database, clips and the date-wise dashboard."],["Weeks 7–8","Add all cameras, agent summaries and alerts."],["After","Hardening: offline buffer, watchdog, auto-start, monitoring."]],ok:1},
+{k:"09 · Problems and fixes",t:"What can go wrong",r:[["Boxes hidden or stacked","Overhead angle, second camera, stack-aware logic."],["Same box counted twice","Tune tracking; dead zone around the line."],["Low light or night","IR or better lighting; night-trained model."],["Your boxes not recognised","Fine-tune on 500–1000 of your own photos."],["Camera disconnects","Auto-reconnect and an offline alert."],["Power or internet cuts","Local buffer, UPS, auto-start on boot."],["Storage fills up","Event clips only; delete after 30–60 days."],["Too many false alerts","Start with few rules and tune slowly."],["Model gets outdated","Monthly accuracy check and retraining."],["Camera security","Change default passwords, isolate network, use VPN."]]},
+{k:"10 · Limitations",t:"What it cannot do (be honest)",r:[["Perfect accuracy","No AI is 100%. Realistic: about 90–98% with a good setup."],["See inside closed boxes","It counts boxes, not the items inside."],["Read labels or serials","Needs barcode/OCR cameras at close range."],["Dense piles","Heavily overlapping items are hard to count."],["Bad conditions","Glare, dust, fog and shaky mounts lower accuracy."],["Run forever untouched","Needs monitoring and periodic retraining."],["Privacy","Inform workers; follow India’s DPDP Act; take legal advice. Avoid face recognition."]]},
+{k:"11 · Next steps",t:"Start small, prove it, then scale",p:"Pick one gate or conveyor and run the pilot before touching the other cameras.",r:[["Choose the camera","Clear, overhead or side view with good light."],["Collect images","500–1000 photos of your real boxes."],["Run a 3–4 day test","Compare AI count with a manual count every day."],["Target","Aim for 95% or better before you trust the reports."],["Then scale","Add cameras one by one and switch on alerts."]],x:"Every count keeps its video clip, so the owner can always verify.",ok:1}];
+let card=document.getElementById('card'),ct=document.getElementById('ct'),bar=document.getElementById('bar');let i=0,det=false,warn=false,snap;
+const h=s=>{let o='<div class="k">'+s.k+'</div><h2>'+s.t+'</h2>';if(s.p)o+='<p>'+s.p+'</p>';if(s.c)o+='<div class="ch">'+s.c.map(c=>'<i>'+c+'</i>').join('')+'</div>';if(s.l)o+='<div class="g">'+s.l.map(a=>'<div class="it"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div>';if(s.r)o+='<div class="tb">'+s.r.map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div>';if(s.x)o+='<p class="m" style="margin-top:12px">'+s.x+'</p>';return o};
+function go(n,u){i=Math.max(0,Math.min(S.length-1,n));const c=card.cloneNode(false);c.className='card'+(i?'':' hero')+(S[i].ok?' ok':'');c.innerHTML=h(S[i]);card.replaceWith(c);card=c;ct.textContent=String(i+1).padStart(2,'0')+' / '+S.length;bar.style.width=(i+1)/S.length*100+'%';det=i===3||i===4;warn=i===9;if(u!==0)try{history.replaceState(null,'','#s'+(i+1))}catch(e){}if(typeof snap==='function')snap()}
+document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(i+(d<0?1:-1))});
+addEventListener('hashchange',()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,0)});
+const m0=/^#s(\d+)$/.exec(location.hash);go(m0?+m0[1]-1:0,0);
+/* ---- 3D scene ---- */
+
+try{
+const cv=document.getElementById('gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+sc.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,9,6);sc.add(dl);
+const pl=new THREE.PointLight(0x2de2c4,2.2,14);pl.position.set(1.4,2.8,0);sc.add(pl);
+const M=(c,m=.4,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r}),B=(w,hh,d,mt)=>{const x=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mt);return x};
+const GREEN=0x22e08a,edge=(w,hh,d)=>{const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,hh,d)),new THREE.LineBasicMaterial({color:GREEN}));e.visible=false;return e};
+const grid=new THREE.GridHelper(40,40,0x2de2c4,0x64748b);grid.material.transparent=true;grid.material.opacity=.25;grid.position.y=-.01;sc.add(grid);
+const belt=B(11,.18,1.3,M(0x1f2937,.3,.7));belt.position.set(5,.09,0);sc.add(belt);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,2.6,12),M(0x94a3b8,.7,.3));pole.position.set(-.9,1.3,0);sc.add(pole);
+const cg=new THREE.Group();cg.position.set(0,2.6,0);cg.rotation.z=-.4;sc.add(cg);
+cg.add(B(1.4,.6,.6,M(0xe2e8f0,.5,.35)));const hood=B(1.5,.07,.72,M(0x334155,.6,.4));hood.position.y=.34;cg.add(hood);
+const lens=new THREE.Mesh(new THREE.CylinderGeometry(.27,.3,.4,24),M(0x0f172a,.8,.25));lens.rotation.z=Math.PI/2;lens.position.x=.85;cg.add(lens);
+const gl=new THREE.Mesh(new THREE.CircleGeometry(.2,24),new THREE.MeshBasicMaterial({color:0x2de2c4}));gl.rotation.y=Math.PI/2;gl.position.x=1.06;cg.add(gl);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(1.8,5.2,40,1,true),new THREE.MeshBasicMaterial({color:0x2de2c4,transparent:true,opacity:.09,side:2,depthWrite:false}));cone.rotation.z=Math.PI/2;cone.position.x=3.5;cg.add(cone);
+const line=B(.05,1.4,1.5,new THREE.MeshBasicMaterial({color:0x2de2c4,transparent:true,opacity:.3}));line.position.set(5.2,.9,0);sc.add(line);
+const boxes=[];for(let k=0;k<7;k++){const g=new THREE.Group(),w=.5+Math.random()*.25,b=B(w,.5,.6,M(k%2?0xc89b62:0xe9dcc3,.1,.7));g.add(b);const e=edge(w+.05,.55,.65);g.add(e);g.userData={e,x:1+k*1.3,w};g.position.set(g.userData.x,.43,0);sc.add(g);boxes.push(g)}
+const men=[3,5.9,7.6].map((x,k)=>{const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.9,14),M(0x3b82f6,.2,.6)),hd=new THREE.Mesh(new THREE.SphereGeometry(.17,14,14),M(0xf1c9a5,0,.8));hd.position.y=.62;b.position.y=.45;g.add(b,hd);const e=edge(.6,1.2,.6);e.position.y=.6;g.add(e);g.userData={e,k};g.position.set(x,0,2.1-k*.2);sc.add(g);return g});
+const st=new THREE.Group();st.position.set(7,0,-2.8);sc.add(st);const pal=B(2.5,.15,1.4,M(0x8b6b43,.1,.8));pal.position.y=.08;st.add(pal);
+const layers=[0,1,2].map(L=>{const g=new THREE.Group();g.userData.e=[];for(let c=0;c<2;c++){const b=B(1.1,.55,.7,M(c?0xc89b62:0xe9dcc3,.1,.7));b.position.set(-.6+c*1.2,.43+L*.58,0);g.add(b);const e=edge(1.16,.6,.76);e.position.copy(b.position);g.add(e);g.userData.e.push(e)}st.add(g);return g});
+const sk=document.createElement('canvas');sk.width=320;sk.height=110;const sx=sk.getContext('2d'),stx=new THREE.CanvasTexture(sk),spr=new THREE.Sprite(new THREE.SpriteMaterial({map:stx,transparent:true,depthTest:false}));spr.scale.set(2.8,.96,1);spr.position.set(0,2.7,0);st.add(spr);let lastN=-1;
+function label(n){sx.clearRect(0,0,320,110);sx.fillStyle='rgba(6,12,23,.85)';sx.fillRect(0,10,320,90);sx.strokeStyle='#22e08a';sx.lineWidth=3;sx.strokeRect(2,12,316,86);sx.fillStyle='#22e08a';sx.font='700 44px Space Grotesk,Arial';sx.textAlign='center';sx.fillText('COUNT  '+n,160,70);stx.needsUpdate=true}
+const P=[[-3,2.8,9.5,3.5,1.2,0],[1,2.4,6.5,1,1.4,0],[5,3.2,5.5,4,.6,0],[4,9,8,4,0,0],[7.5,2.2,4.2,5,.5,0],[12.5,4,5.2,7,1.2,-2.8],[-2.4,2.2,4.6,0,2.4,0],[8,4,8,4,.8,0],[-5,3.4,7.5,2,1,0],[3.2,1.8,3.4,5,.5,0],[0,5.5,11.5,3.5,0,0],[-3,2.8,9.5,3.5,1.2,0]];
+const cp=new THREE.Vector3(...P[0].slice(0,3)),ct2=new THREE.Vector3(...P[0].slice(3)),vp=new THREE.Vector3(),vt=new THREE.Vector3();let flash=0,t0=performance.now(),ptr=0;
+addEventListener('pointermove',e=>ptr=e.clientX/innerWidth*2-1);
+const size=()=>{const w=innerWidth,hh=innerHeight;R.setSize(w,hh,false);cam.aspect=w/hh;if(w>800)cam.setViewOffset(w,hh,-w*.2,0,w,hh);else cam.clearViewOffset();cam.updateProjectionMatrix()};
+function pose(){const p=P[Math.min(i,P.length-1)];vp.set(p[0],p[1],p[2]);vt.set(p[3],p[4],p[5])}
+function style(){const c=warn?0xff8a5b:0x2de2c4;cone.material.color.setHex(c);pl.color.setHex(c);gl.material.color.setHex(c);line.material.color.setHex(c);boxes.forEach(b=>b.userData.e.visible=det);men.forEach(m=>m.userData.e.visible=det)}
+function draw(now){const t=(now-t0)/1000,dt=.016;cg.rotation.y=Math.sin(t*.5)*.28;
+boxes.forEach(g=>{const u=g.userData,o=u.x;u.x+=dt*1.1;if(u.x>10)u.x=.8;if(o<5.2&&u.x>=5.2)flash=1;g.position.x=u.x});
+const stk=i===5,nL=stk?Math.min(3,Math.floor((t%5)/1.1)):(det?3:0);layers.forEach((L,k)=>L.userData.e.forEach(e=>e.visible=k<nL));spr.visible=stk;if(stk&&nL*2!==lastN){lastN=nL*2;label(lastN)}
+men.forEach(m=>{m.position.y=Math.abs(Math.sin(t*2+m.userData.k))*.04});flash*=.94;line.material.opacity=.25+flash*.7;
+cp.lerp(vp,reduce?1:.045);ct2.lerp(vt,reduce?1:.045);cam.position.set(cp.x+ptr*.5,cp.y,cp.z);cam.lookAt(ct2);R.render(sc,cam)}
+snap=()=>{pose();style();if(reduce)draw(performance.now())};
+size();addEventListener('resize',()=>{size();if(reduce)draw(performance.now())});snap();
+if(reduce)draw(performance.now());else{const loop=n=>{draw(n);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}catch(e){document.getElementById('gl').style.display='none'}
+</script></body></html>
